@@ -1,0 +1,446 @@
+/* ---------------------------------------------------------
+   GLOBAL LAYOUT
+--------------------------------------------------------- */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+  display: flex;
+  justify-content: center;
+}
+
+#game {
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------
+   GAME HEADER
+--------------------------------------------------------- */
+
+#gameIdDisplay {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+#gameIdDisplay.game-over {
+  color: #b30000;
+  font-size: 1.8rem;
+}
+
+/* ---------------------------------------------------------
+   PLAYER LIST
+--------------------------------------------------------- */
+
+#players {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 15px 0;
+}
+
+#players li {
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+#players li.active {
+  border-color: #0077ff;
+  background: #e8f2ff;
+  font-weight: bold;
+}
+
+.penalty-area {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 1.2rem;
+}
+
+.penalty-x {
+  color: #b30000; /* Red for marks */
+  font-weight: bold;
+}
+
+.penalty-box {
+  color: #ccc;
+}
+/* ---------------------------------------------------------
+   DICE AREA
+--------------------------------------------------------- */
+
+#dice {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.die {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid #333;
+  display: inline-block;
+  margin: 5px;
+}
+
+/* Dice background colors */
+#die-white1, #die-white2 {
+  background: #ffffff;
+  border: 2px solid #ccc;
+}
+
+#die-red {
+  background: #ffb3b3;
+  border: 2px solid #ff8080;
+}
+
+#die-yellow {
+  background: #fff59b;
+  border: 2px solid #ffe066;
+}
+
+#die-green {
+  background: #b6ffb6;
+  border: 2px solid #66e066;
+}
+
+#die-blue {
+  background: #b3d9ff;
+  border: 2px solid #66a3ff;
+}
+
+/* SVG dice sizing */
+.die svg {
+  width: 48px;
+  height: 48px;
+}
+
+/* ---------------------------------------------------------
+   SCORE SHEET GRID
+--------------------------------------------------------- */
+
+/* Container for the whole sheet */
+#sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* Base row styling */
+.row {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  gap: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  opacity: 1
+}
+
+/* style.css */
+.row.locked {
+  opacity: 0.5;
+  filter: grayscale(1);
+  pointer-events: none; /* Prevents any further clicks */
+}
+
+/* Row is pending lock: still active, but highlighted as closing */
+.row.pending-lock {
+  border: 2px dashed #f1c40f;
+  position: relative;
+}
+
+.row.pending-lock::after {
+  content: "CLOSING";
+  position: absolute;
+  right: 60px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #fff;
+  background: #f1c40f;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.row.locked .lock-cell {
+  background: #333;
+  color: white;
+}
+
+/* Color-specific backgrounds */
+.row.red    { background-color: #e74c3c; } /* Solid Red */
+.row.yellow { background-color: #f1c40f; } /* Solid Yellow */
+.row.green  { background-color: #27ae60; } /* Solid Green */
+.row.blue   { background-color: #2980b9; } /* Solid Blue */
+
+.cell {
+  position: relative;
+  width: 40px;
+  height: 40px  border-radius: 6px;
+  border: 1px solid #aaa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ---------------------------------------------------------
+   VALID / MARKED / DISABLED
+--------------------------------------------------------- */
+
+.cell.valid {
+  outline: 3px solid #0077ff;
+  cursor: pointer;
+}
+
+.cell.marked {
+  background: #333 !important;
+  color: #fff;
+  border-color: #000;
+}
+
+.cell.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Ensure number buttons inside rows look clean */
+.number-btn {
+  width: 45px;
+  height: 45px;
+  background-color: #ffffff
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #333;
+
+/* ADD THESE FOR CENTERING */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.number-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #eee;
+}
+
+.number-btn.available {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 10px #fff, 0 0 5px #ffd700; /* Golden glow for availability */
+  border: 2px solid #f1c40f;
+}
+
+.number-btn.available:hover {
+  background-color: #fbc02d !important;
+  transform: scale(1.1);
+}
+
+.number-btn.marked {
+  background-color: #444444;
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------
+   LOCKED ROW — PHYSICAL QWIXX STYLE
+--------------------------------------------------------- */
+/* The Lock Symbol */
+.lock-cell, .lock-cell {
+  width: 45px;
+  height: 45px;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff; ;
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 50%; /* Circular for the lock */
+  margin-left: auto; /* Push to the right */
+  font-size: 1.2rem;
+
+/* ADD THESE FOR CENTERING */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.row.locked {
+  filter: grayscale(0.7) brightness(0.8);
+  opacity: 0.6 !important;
+  pointer-events: none; /* Disable interaction */
+}
+
+/*
+.row.locked .cell {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cell.locked::after {
+  content: "✕";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #333;
+  pointer-events: none;
+}
+
+.row.locked .cell:hover {
+  background: inherit !important;
+}
+
+.row.locked .cell {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
+*/
+
+/* ---------------------------------------------------------
+   CONTROLS
+--------------------------------------------------------- */
+
+#controls { margin-bottom: 10px; }
+
+button {
+  padding: 10px 14px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #888;
+  background: #fff;
+  cursor: pointer;
+}
+
+button.active {
+  background: #0077ff;
+  color: #fff;
+  border-color: #005fcc;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); /* Makes it look "pressed" */
+}
+
+button:disabled {
+  background: #ddd;
+  color: #777;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   ERROR MESSAGE
+--------------------------------------------------------- */
+
+#error {
+  margin-top: 10px;
+  color: #b30000;
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------------
+   MOBILE OPTIMIZATION
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+#dice { display: flex; gap: 8px; margin-top: 10px; }
+
+/* Die box */
+.die {
+	position: relative;
+	width: 60px;
+	height: 60px;
+	background: #fff;
+	border-radius: 8px;
+	border: 2px solid #333;
+}
+
+  .cell {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   DICE PIP VISIBILITY — MUST OVERRIDE EVERYTHING
+--------------------------------------------------------- */
+
+/* Pip base */
+.pip { width: 9px; height: 9px; background: #000; border-radius: 50%; position: absolute; opacity: 0; }
+
+/* Pip positions */
+.pip-1 { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.pip-2a { top: 20%; left: 20%; }
+.pip-2b { bottom: 20%; right: 20%; }
+.pip-4a { top: 20%; right: 20%; }
+.pip-4b { bottom: 20%; left: 20%; }
+.pip-6a { top: 50%; left: 20%; transform: translateY(-50%); }
+.pip-6b { top: 50%; right: 20%; transform: translateY(-50%); }
+
+/* Visibility by face */
+.die[data-value="1"] .pip-1 { opacity: 1; }
+.die[data-value="2"] .pip-2a, 
+.die[data-value="2"] .pip-2b { opacity: 1; }
+.die[data-value="3"] .pip-1,
+.die[data-value="3"] .pip-2a,
+.die[data-value="3"] .pip-2b { opacity: 1; }
+.die[data-value="4"] .pip-2a,
+.die[data-value="4"] .pip-2b,
+.die[data-value="4"] .pip-4a,
+.die[data-value="4"] .pip-4b { opacity: 1; }
+.die[data-value="5"] .pip-1,
+.die[data-value="5"] .pip-2a,
+.die[data-value="5"] .pip-2b,
+.die[data-value="5"] .pip-4a,
+.die[data-value="5"] .pip-4b { opacity: 1; }
+.die[data-value="6"] .pip-2a,
+.die[data-value="6"] .pip-2b,
+.die[data-value="6"] .pip-4a,
+.die[data-value="6"] .pip-4b,
+.die[data-value="6"] .pip-6a,
+.die[data-value="6"] .pip-6b { opacity: 1; }
+
+/* Mode Selection Buttons */
+#modeWhiteBtn, #modeColorBtn {
+  padding: 10px 20px;
+  font-weight: bold;
+  border: 2px solid #ccc;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+/* The Highlighted State */
+#modeWhiteBtn.active, #modeColorBtn.active {
+  background-color: #0077ff !important; /* Bright Blue */
+  color: white !important;
+  border-color: #0044aa;
+  box-shadow: inset 0 3px 5px rgba(0,0,0,0.3); /* Inset shadow for 'pressed' look */
+}
+
+#modeWhiteBtn:disabled, #modeColorBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Qwixx</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="game">
+
+    <!-- GAME ID DISPLAY -->
+<h1>
+  <span id="gameIdLabel">Game Id:</span>
+  <span id="gameIdDisplay">—</span>
+</h1>
+
+    <!-- LOBBY -->
+    <div id="lobby">
+      <h2>Lobby</h2>
+
+      <input id="nameInput" placeholder="Your name">
+      <br><br>
+
+      <button id="createBtn">Create Game</button>
+      <br><br>
+
+      <input id="gameIdInput" placeholder="Game ID to join">
+      <button id="joinBtn">Join Game</button>
+    </div>
+
+    <!-- IN-GAME UI -->
+    <div id="inGame" style="display:none;">
+
+      <ul id="players"></ul>
+
+<div id="dice">
+  <div id="die-white1" class="die white" data-value="0">
+    <div class="pip pip-1"></div>
+    <div class="pip pip-2a"></div><div class="pip pip-2b"></div>
+    <div class="pip pip-4a"></div><div class="pip pip-4b"></div>
+    <div class="pip pip-6a"></div><div class="pip pip-6b"></div>
+  </div>
+
+  <div id="die-white2" class="die white" data-value="0">
+    <div class="pip pip-1"></div>
+    <div class="pip pip-2a"></div><div class="pip pip-2b"></div>
+    <div class="pip pip-4a"></div><div class="pip pip-4b"></div>
+    <div class="pip pip-6a"></div><div class="pip pip-6b"></div>
+  </div>
+
+  <div id="die-red" class="die red" data-value="0">
+    <div class="pip pip-1"></div>
+    <div class="pip pip-2a"></div><div class="pip pip-2b"></div>
+    <div class="pip pip-4a"></div><div class="pip pip-4b"></div>
+    <div class="pip pip-6a"></div><div class="pip pip-6b"></div>
+  </div>
+
+  <div id="die-yellow" class="die yellow" data-value="0">
+    <div class="pip pip-1"></div>
+    <div class="pip pip-2a"></div><div class="pip pip-2b"></div>
+    <div class="pip pip-4a"></div><div class="pip pip-4b"></div>
+    <div class="pip pip-6a"></div><div class="pip pip-6b"></div>
+  </div>
+
+  <div id="die-green" class="die green" data-value="0">
+    <div class="pip pip-1"></div>
+    <div class="pip pip-2a"></div><div class="pip pip-2b"></div>
+    <div class="pip pip-4a"></div><div class="pip pip-4b"></div>
+    <div class="pip pip-6a"></div><div class="pip pip-6b"></div>
+  </div>
+
+  <div id="die-blue" class="die blue" data-value="0">
+    <div class="pip pip-1"></div>
+    <div class="pip pip-2a"></div><div class="pip pip-2b"></div>
+    <div class="pip pip-4a"></div><div class="pip pip-4b"></div>
+    <div class="pip pip-6a"></div><div class="pip pip-6b"></div>
+  </div>
+</div>
+
+      <div id="sheet"></div>
+
+      <div id="controls">
+	<button id="startGameBtn">Start Game</button>
+	<button id="rollBtn" disabled>Roll Dice</button>
+	<button id="undoBtn" disabled>Undo</button>
+	<button id="endTurnBtn" disabled>End Turn</button>
+	<button id="modeWhiteBtn" type="button">White</button>
+	<button id="modeColorBtn" type="button">Color</button>
+      </div>
+
+      <div id="error"></div>
+    </div>
+
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
